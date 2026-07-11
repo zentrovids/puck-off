@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puckoff - Hockey Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🏒 PUCKOFF</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="home">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-page="drills">
+                    <span class="icon">📋</span>
+                    <span>Drills</span>
+                </a>
+                <a href="#" class="nav-link" data-page="news">
+                    <span class="icon">📰</span>
+                    <span>News</span>
+                </a>
+                <a href="#" class="nav-link" data-page="chat">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="nav-link" data-page="account">
+                    <span class="icon">👤</span>
+                    <span>Account</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header with User Profile -->
+            <header class="header">
+                <h2 id="page-title">Home</h2>
+                <div class="header-right">
+                    <div id="user-profile" class="user-profile hidden">
+                        <img id="profile-pic-header" src="assets/default-avatar.png" alt="Profile" class="profile-pic-small">
+                        <span id="username-header"></span>
+                    </div>
+                    <button id="signin-btn" class="btn btn-primary">Sign In</button>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- HOME PAGE -->
+                <section id="home-page" class="page active">
+                    <h2>Hockey Teams</h2>
+                    <div class="teams-grid" id="teams-grid">
+                        <!-- Teams will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- DRILLS PAGE -->
+                <section id="drills-page" class="page">
+                    <h2>Hockey Drills</h2>
+                    <div class="drills-filter">
+                        <input type="text" id="drills-search" placeholder="Search drills..." class="search-input">
+                        <select id="drills-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="shooting">Shooting</option>
+                            <option value="passing">Passing</option>
+                            <option value="skating">Skating</option>
+                            <option value="defense">Defense</option>
+                            <option value="conditioning">Conditioning</option>
+                        </select>
+                    </div>
+                    <div class="drills-list" id="drills-list">
+                        <!-- Drills will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- NEWS PAGE -->
+                <section id="news-page" class="page">
+                    <h2>Hockey News</h2>
+                    <div class="news-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="trades">Trades</button>
+                        <button class="filter-btn" data-filter="wins">Wins</button>
+                        <button class="filter-btn" data-filter="highlights">Highlights</button>
+                    </div>
+                    <div class="news-feed" id="news-feed">
+                        <!-- News will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- CHAT PAGE -->
+                <section id="chat-page" class="page">
+                    <div id="chat-signin" class="chat-container">
+                        <h2>Sign In / Create Account</h2>
+                        <form id="chat-auth-form" class="auth-form">
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" required placeholder="Enter username">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" required placeholder="Enter password">
+                            </div>
+                            <div id="profile-pic-upload" class="form-group hidden">
+                                <label for="profile-pic">Upload Profile Picture</label>
+                                <input type="file" id="profile-pic" accept="image/*">
+                            </div>
+                            <button type="button" id="toggle-signup-btn" class="btn btn-secondary">Create New Account</button>
+                            <button type="submit" id="auth-submit-btn" class="btn btn-primary">Sign In</button>
+                        </form>
+                    </div>
+
+                    <div id="chat-feed" class="chat-feed hidden">
+                        <div class="chat-header">
+                            <h2>Community Chat</h2>
+                            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                        </div>
+
+                        <!-- Create Post -->
+                        <div class="create-post">
+                            <img id="post-creator-pic" src="assets/default-avatar.png" alt="Profile" class="profile-pic-small">
+                            <div class="post-form">
+                                <input type="text" id="post-title" placeholder="Post title..." class="post-input">
+                                <textarea id="post-description" placeholder="What's on your mind?" class="post-input"></textarea>
+                                <div class="post-actions">
+                                    <input type="file" id="post-media" accept="image/*,video/*" style="display: none;">
+                                    <button type="button" id="upload-media-btn" class="btn btn-secondary">Upload Picture/Video</button>
+                                    <button type="button" id="post-submit-btn" class="btn btn-primary">Post</button>
+                                </div>
+                                <div id="media-preview" class="media-preview hidden">
+                                    <img id="media-preview-img" src="" alt="Preview">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed -->
+                        <div class="feed" id="posts-feed">
+                            <!-- Posts will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACCOUNT PAGE -->
+                <section id="account-page" class="page">
+                    <div id="account-not-signed" class="account-container">
+                        <h2>Please Sign In</h2>
+                        <p>Go to Chat to sign in or create an account.</p>
+                    </div>
+                    <div id="account-profile" class="account-profile hidden">
+                        <div class="profile-header">
+                            <img id="account-profile-pic" src="assets/default-avatar.png" alt="Profile" class="profile-pic-large">
+                            <div class="profile-info">
+                                <h2 id="account-username"></h2>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <span class="stat-number" id="account-posts">0</span>
+                                        <span class="stat-label">Posts</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number" id="account-likes">0</span>
+                                        <span class="stat-label">Likes</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number" id="account-follows">0</span>
+                                        <span class="stat-label">Follows</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number" id="account-comments">0</span>
+                                        <span class="stat-label">Comments</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Your Posts</h3>
+                        <div class="user-posts" id="user-posts">
+                            <!-- User posts will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Post Details -->
+    <div id="post-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-post-content"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
